@@ -1,7 +1,20 @@
+# Secrets and local state
 .env
 *.db
 *.db-shm
 *.db-wal
+
+# Build output
 /factory
 /tmp/
 web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+*.tsbuildinfo
+coverage.out
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

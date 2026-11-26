@@ -88,7 +88,13 @@ func (s *Server) registerRoutes() {
 		log.Printf("web static sub: %v", err)
 		sub = webstatic.FS // fall back to root; placeholder page still served
 	}
-	fileServer := http.FileServer(http.FS(sub))
+	var fileServer http.Handler = http.FileServer(http.FS(sub))
+	if _, err := fs.Stat(sub, "index.html"); err != nil {
+		// Binary was built without `make build-web`; say so instead of a blank page.
+		fileServer = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			http.Error(w, "dashboard not built: run `make build-web` and rebuild the binary (the API under /api still works)", http.StatusServiceUnavailable)
+		})
+	}
 
 	s.mux.HandleFunc("GET /api/tasks", s.handleListTasks)
 	s.mux.HandleFunc("GET /api/tasks/{gid}", s.handleGetTask)
