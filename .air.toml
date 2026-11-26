@@ -1,0 +1,21 @@
+[build]
+  cmd = "go build -o ./tmp/factory ./cmd/factory"
+  bin = "./tmp/factory"
+  full_bin = "./tmp/factory"
+  include_ext = ["go"]
+  exclude_dir = ["tmp", "web", "vendor"]
+  exclude_file = []
+  exclude_regex = ["_test\\.go"]
+  delay = 1000
+
+[log]
+  time = false
+
+[color]
+  build = "yellow"
+  runner = "green"
+  watcher = "cyan"
+  app = ""
+
+[misc]
+  clean_on_exit = true
